@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gudiya Kumari - Full Stack Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background: linear-gradient(135deg, #0f1535 0%, #1a1f3a 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #00d9ff;
+            margin-bottom: 30px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #1a1f3a, #0f1535);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 217, 255, 0.8);
+        }
+
+        .profile-section h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d9ff 0%, #00f2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .profile-section p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: #b0b0b0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00b8d4);
+            color: #0a0e27;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00d9ff;
+            border: 2px solid #00d9ff;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #00d9ff;
+            color: #0a0e27;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Section Styles */
+        section {
+            background: linear-gradient(135deg, #0f1535 0%, #1a1f3a 100%);
+            padding: 50px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            border-color: rgba(0, 217, 255, 0.5);
+            box-shadow: 0 15px 50px rgba(0, 217, 255, 0.2);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #00d9ff 0%, #00f2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 3px solid rgba(0, 217, 255, 0.5);
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: #00d9ff;
+            box-shadow: 0 0 10px #00d9ff;
+        }
+
+        /* About Section */
+        .about-content {
+            line-height: 1.9;
+            font-size: 1.15em;
+            color: #c0c0c0;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 217, 255, 0.05);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d9ff;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .stat-card h3 {
+            color: #00d9ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .stat-card p {
+            color: #a0a0a0;
+            font-size: 1em;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(0, 217, 255, 0.03);
+            border-radius: 15px;
+            border-left: 5px solid #00d9ff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(to bottom, #00d9ff, #00b8d4);
+            transition: height 0.3s ease;
+        }
+
+        .experience-item:hover::before {
+            height: 100%;
+        }
+
+        .experience-item:hover {
+            background: rgba(0, 217, 255, 0.08);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .experience-item h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .experience-item p {
+            margin-bottom: 10px;
+            color: #b0b0b0;
+        }
+
+        .experience-item strong {
+            color: #00d9ff;
+        }
+
+        /* Projects Filter */
+        .project-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(0, 217, 255, 0.05);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            color: #00d9ff;
+            font-weight: bold;
+            font-size: 1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 217, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .filter-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .filter-btn:hover {
+            border-color: #00d9ff;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .filter-btn.active {
+            background: #00d9ff;
+            color: #0a0e27;
+            border-color: #00d9ff;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #0f1535 0%, #1a1f3a 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 217, 255, 0.1), transparent);
+            transition: top 0.5s ease;
+        }
+
+        .project-card:hover::before {
+            top: 0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.3);
+            border-color: #00d9ff;
+        }
+
+        .project-card h3 {
+            color: #00d9ff;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card p {
+            margin-bottom: 20px;
+            color: #b0b0b0;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-tag {
+            background: rgba(0, 217, 255, 0.15);
+            color: #00d9ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(0, 217, 255, 0.25);
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-link {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #00d9ff, #00b8d4);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 3px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-category {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .skill-category:hover::before {
+            opacity: 1;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #00d9ff;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .skill-category p {
+            line-height: 1.9;
+            color: #b0b0b0;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d9ff, transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .contact-card h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .contact-card a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: #00d9ff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Modal for Resume */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            overflow: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: linear-gradient(135deg, #0f1535 0%, #1a1f3a 100%);
+            margin: 50px auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            font-size: 40px;
+            cursor: pointer;
+            color: #00d9ff;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.2);
+            text-shadow: 0 0 20px #00d9ff;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 30px;
+        }
+
+        .modal-content embed {
+            border-radius: 10px;
+            border: 2px solid rgba(0, 217, 255, 0.2);
+        }
+
+        /* Scroll Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section h1 {
+                font-size: 2em;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <img src="profile.jpeg" alt="Gudiya Kumari" class="profile-img">
+            <h1>GUDIYA KUMARI</h1>
+            <p>Full Stack / MERN Developer</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="viewResume()">View Resume</button>
+                <button class="btn btn-secondary" onclick="downloadResume()">Download Resume</button>
+            </div>
+        </div>
+
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>I'm a Full Stack Web Developer skilled in the MERN stack with expertise in React.js, Node.js, Express.js, and modern API integrations like Deepgram and Stripe. As an MCA student at Sharda University (CGPA: 9.07), I bring hands-on industry experience from multiple internships including Innovexis, GAO Tek Inc., and Digital India Corporation.</p>
+                <p>My expertise lies in developing responsive full-stack applications—designing reusable UI components, building robust backend APIs, integrating third-party services, and creating seamless user experiences. I've developed production-ready projects including a freelance marketplace platform with real-time messaging and secure payment processing, and a speech-to-text transcription app with cloud-based data storage.</p>
+                <p>I excel at transforming business requirements into scalable web solutions using modern frameworks and best practices. My work consistently delivers measurable impact—reducing manual effort by 40% through automation, implementing secure authentication systems, and building applications with real-time capabilities using Socket.io and WebSocket technologies.</p>
+                <p>Currently seeking full-time <strong style="color: #00d9ff;">Full Stack Developer</strong> and <strong style="color: #00d9ff;">MERN Stack Developer</strong> roles where I can leverage my expertise in React, Node.js, MongoDB, and API integrations to build innovative web applications and drive business value.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>10+</h3>
+                    <p>Web Projects</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3</h3>
+                    <p>Industry Internships</p>
+                </div>
+                <div class="stat-card">
+                    <h3>9.07</h3>
+                    <p>CGPA (MCA)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="experience-item">
+                <h3>Innovexis (Intellihire Staffing Solutions Pvt. Ltd.)</h3>
+                <p><strong>Position:</strong> Full Stack Web Development Intern (Remote)</p>
+                <p><strong>Duration:</strong> Jan – Apr 2026</p>
+                <p>Developed and integrated responsive full-stack modules using React.js, Node.js, Express.js, and MongoDB. Designed reusable UI components and backend APIs improving efficiency and maintainability. Collaborated in Agile sprints, performing code reviews and using Git for version control.</p>
+            </div>
+            <div class="experience-item">
+                <h3>GAO Tek Inc. (USA)</h3>
+                <p><strong>Position:</strong> Web Development Intern</p>
+                <p><strong>Duration:</strong> Jan – Apr 2026</p>
+                <p>Global R&D internship with U.S.-based technology company. Built and maintained web applications using React.js, HTML, CSS, and JavaScript. Assisted in API integration, debugging, and deployment for international client platforms. Gained exposure to Agile workflows and software documentation best practices.</p>
+            </div>
+            <div class="experience-item">
+                <h3>Digital India Corporation</h3>
+                <p><strong>Position:</strong> Python & PHP Intern</p>
+                <p><strong>Duration:</strong> Jun – Aug 2024</p>
+                <p>Automated CSV-to-MySQL data imports using Pandas, reducing manual effort by 40%. Developed AES-encrypted PHP modules to enhance application security. Collaborated with mentors to debug, test, and ensure reliable performance across platforms.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>All Projects</h2>
+            <div class="project-filters">
+                <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+                <button class="filter-btn" onclick="filterProjects('fullstack')">Full Stack</button>
+                <button class="filter-btn" onclick="filterProjects('frontend')">Frontend</button>
+                <button class="filter-btn" onclick="filterProjects('backend')">Backend</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>💻 Frontend Development</h3>
+                    <p>React.js, HTML5, CSS3, JavaScript (ES6+), Tailwind CSS, Bootstrap, Responsive Design</p>
+                </div>
+                <div class="skill-category">
+                    <h3>⚙️ Backend Development</h3>
+                    <p>Node.js, Express.js, RESTful APIs, Socket.io, Microservices Architecture</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🗄️ Databases</h3>
+                    <p>MongoDB, SQL, Supabase, Database Optimization</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🔌 API Integration</h3>
+                    <p>Deepgram API, Stripe Payment Gateway, Third-party APIs, Webhooks</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🔒 Security & Auth</h3>
+                    <p>JWT Authentication, bcrypt, AES Encryption, Session Management</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🛠️ Tools & DevOps</h3>
+                    <p>Git, GitHub, VS Code, Postman, Agile/SDLC</p>
+                </div>
+                <div class="skill-category">
+                    <h3>📱 Real-time Features</h3>
+                    <p>Socket.io, WebSockets, Live Messaging, Real-time Updates</p>
+                </div>
+                <div class="skill-category">
+                    <h3>☁️ Cloud & Deployment</h3>
+                    <p>Supabase, Cloud Storage, API Deployment, Production Environments</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get In Touch Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p style="margin-bottom: 30px; text-align: center; font-size: 1.2em; color: #b0b0b0;">I'm actively seeking <strong style="color: #00d9ff;">Full Stack Developer</strong> and <strong style="color: #00d9ff;">MERN Stack Developer</strong> opportunities. Let's connect and build innovative web applications together!</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:gudiyakumari2025mca@gmail.com">gudiyakumari2025mca@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <h3>📱 Phone</h3>
+                    <a href="tel:+917050818112">+91-7050818112</a>
+                </div>
+                <div class="contact-card">
+                    <h3>💼 LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/gudiyakumari/" target="_blank">Connect with me</a>
+                </div>
+                <div class="contact-card">
+                    <h3>💻 GitHub</h3>
+                    <a href="https://github.com/GudiyaKumari012" target="_blank">View my code</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Resume Modal -->
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeResume()">&times;</span>
+            <h2>My Resume</h2>
+            <div class="button-group" style="margin: 20px 0;">
+                <button class="btn btn-secondary" onclick="downloadResumeFromViewer()">Download Resume</button>
+            </div>
+            <embed src="Full_Stack_Gudiya_Resume.pdf" type="application/pdf" width="100%" height="800px" style="border-radius: 10px; border: 2px solid rgba(0, 217, 255, 0.2);">
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            {
+                title: "Freelance Marketplace Platform",
+                description: "Full-featured online freelance marketplace inspired by Fiverr/Upwork. Implemented multi-role authentication (Client & Freelancer) using JWT and Supabase. Enabled service posting, real-time messaging via Socket.io, and secure payments via Stripe API. Designed role-based dashboards with order tracking, reviews, and ratings.",
+                category: ["fullstack"],
+                tech: ["React", "Node.js", "Express.js", "MongoDB", "Supabase", "Stripe", "Socket.io"],
+                github: "#",
+                demo: "#"
+            },
+            {
+                title: "Speech-to-Text Transcription App",
+                description: "Real-time speech-to-text web application using Deepgram API for high-accuracy transcription. Used Supabase for authentication and cloud-based data storage. Created a responsive React interface with waveform visualization and live transcript display.",
+                category: ["fullstack"],
+                tech: ["React", "Node.js", "Express.js", "Deepgram API", "Supabase"],
+                github: "#",
+                demo: "#"
+            },
+            {
+                title: "E-Commerce Platform with ML",
+                description: "Built full-stack platform with React.js frontend, Node.js/Express backend, and MongoDB handling 1000+ products with real-time inventory and cart management. Integrated Stripe payment processing with JWT authentication, bcrypt encryption, and role-based access control. Developed ML recommendation engine using Python/Flask achieving 78% accuracy.",
+                category: ["fullstack"],
+                tech: ["React.js", "Node.js", "MongoDB", "Python", "Flask", "Stripe", "Docker"]
+            },
+            {
+                title: "Food Blog Application",
+                description: "Built a full-stack blogging platform enabling users to view, create, edit, and delete posts with multimedia content. Integrated secure authentication, session management, and sanitization for data security. Designed intuitive, mobile-friendly layouts and optimized performance. Added analytics integration to track website traffic.",
+                category: ["fullstack", "backend"],
+                tech: ["Node.js", "Express.js", "MySQL", "HTML", "CSS", "JavaScript"]
+            },
+            {
+                title: "Contact Manager Application",
+                description: "Developed a CRUD-based contact management app supporting 100+ records with responsive design. Implemented LocalStorage for data persistence. Debugged and tested functionality across browsers to ensure seamless usage with clean, intuitive user interface.",
+                category: ["frontend"],
+                tech: ["JavaScript", "HTML5", "CSS3", "LocalStorage"]
+            },
+            {
+                title: "Secure Login/Signup System",
+                description: "Built a secure login/signup system with client-side validation and server-side MySQL integration. Applied database sanitization and encryption techniques to protect user data. Implemented session management and password hashing for enhanced security.",
+                category: ["backend", "fullstack"],
+                tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"]
+            },
+            {
+                title: "Daily Note Tracker",
+                description: "Designed a CRUD application for managing personal notes with user authentication. Users can create, read, update, and delete notes securely. Ensured responsive design and optimized layouts for mobile access with a clean, modern interface.",
+                category: ["fullstack"],
+                tech: ["Flask", "Python", "HTML", "CSS", "JavaScript"]
+            },
+            {
+                title: "Temperature Converter App",
+                description: "Built an interactive temperature converter application during Oasis Infobyte internship. Features conversion between Celsius, Fahrenheit, and Kelvin with real-time calculations. Implemented responsive design and cross-browser compatibility with thorough testing.",
+                category: ["frontend"],
+                tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
+            },
+            {
+                title: "Portfolio Website",
+                description: "Designed and developed a professional portfolio website showcasing projects, skills, and experience. Implemented responsive design for optimal viewing on all devices. Integrated multimedia content and smooth animations for enhanced user experience.",
+                category: ["frontend"],
+                tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+            
+            const filteredProjects = currentFilter === 'all' 
+                ? projects 
+                : projects.filter(p => p.category.includes(currentFilter));
+
+            filteredProjects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                
+                const techTags = project.tech.map(tech => 
+                    `<span class="tech-tag">${tech}</span>`
+                ).join('');
+
+                const links = `
+                   
+                `;
+
+                card.innerHTML = `
+                    <h3>${project.title}</h3>
+                    <p>${project.description}</p>
+                    <div class="tech-tags">${techTags}</div>
+                    ${links}
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderProjects();
+        }
+
+        function viewResume() {
+            document.getElementById('resumeModal').style.display = 'block';
+        }
+
+        function closeResume() {
+            document.getElementById('resumeModal').style.display = 'none';
+        }
+
+        function downloadResume() {
+            const link = document.createElement('a');
+            link.href = 'Full_Stack_Gudiya_Resume.pdf';
+            link.download = 'Gudiya_Kumari_Resume.pdf';
+            link.click();
+        }
+
+        function downloadResumeFromViewer() {
+            const link = document.createElement('a');
+            link.href = 'Full_Stack_Gudiya_Resume.pdf';
+            link.download = 'Gudiya_Kumari_Resume.pdf';
+            link.click();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('resumeModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize projects on page load
+        renderProjects();
+    </script>
+</body>
+</html>
